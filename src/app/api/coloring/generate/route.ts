@@ -5,7 +5,7 @@ import { isSafePrompt } from "@/lib/ai/safety";
 import { generateOpenRouterImage } from "@/lib/ai/openrouter";
 import { checkRateLimit } from "@/lib/utils/rateLimit";
 import { createColoringJob, updateColoringJob } from "@/lib/db/queries/coloringJobs";
-import { uploadToR2 } from "@/lib/storage/r2";
+import { isAdmin } from "@/lib/auth/admin";
 import { after } from "next/server";
 
 export async function POST(req: NextRequest) {
@@ -28,24 +28,27 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const rate = await checkRateLimit(key, { maxRequests: 3, windowMs: 24 * 60 * 60 * 1000 });
-    if (!rate.allowed) {
-      return NextResponse.json(
-        { error: "Daily free limit reached. Upgrade for unlimited generations." },
-        { status: 429 }
-      );
+    const admin = await isAdmin();
+    let remaining: number | undefined;
+    if (!admin) {
+      const rate = await checkRateLimit(key, { maxRequests: 3, windowMs: 24 * 60 * 60 * 1000 });
+      if (!rate.allowed) {
+        return NextResponse.json(
+          { error: "Daily free limit reached. Upgrade for unlimited generations." },
+          { status: 429 }
+        );
+      }
+      remaining = rate.remaining;
     }
 
     const job = await createColoringJob({ userId, ip, prompt });
 
     after(async () => {
       try {
-        const blob = await generateOpenRouterImage(prompt);
-        const buffer = Buffer.from(await blob.arrayBuffer());
-        const keyName = `coloring/${Date.now()}-${job.id}.png`;
-        const imageUrl = await uploadToR2(keyName, buffer, "image/png");
+        const imageUrl = await generateOpenRouterImage(prompt);
         await updateColoringJob(job.id, { status: "complete", imageUrl });
       } catch (err) {
+        console.error("OpenRouter generation error:", err);
         await updateColoringJob(job.id, {
           status: "failed",
           error: err instanceof Error ? err.message : "Unknown error",
@@ -53,7 +56,7 @@ export async function POST(req: NextRequest) {
       }
     });
 
-    return NextResponse.json({ jobId: job.id, remaining: rate.remaining });
+    return NextResponse.json({ jobId: job.id, remaining });
   } catch {
     return NextResponse.json({ error: "Server error." }, { status: 500 });
   }
