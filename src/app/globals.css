@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --color-porcelain: #fbf9f6;
+  --color-warm-orange: #ffb085;
+  --color-sage: #8c9a86;
+  --color-shadow-grey: #2c2523;
+  --color-cream: #f7f4ef;
+  --color-soft-peach: #fff0e8;
+  --color-soft-teal: #6b9e9e;
+
+  --font-serif: Georgia, serif;
+  --font-sans: system-ui, sans-serif;
+
+  --radius-lg: 0.75rem;
+  --radius-md: 0.5rem;
+  --radius-sm: 0.25rem;
+
+  --animate-float: float 4s ease-in-out infinite;
+}
+
+:root {
+  --background: #fbf9f6;
+  --foreground: #2c2523;
+  --primary: #ffb085;
+  --primary-foreground: #2c2523;
+  --secondary: #8c9a86;
+  --secondary-foreground: #ffffff;
+  --muted: #f7f4ef;
+  --muted-foreground: #6b6562;
+  --border: #e8e3dc;
+  --input: #e8e3dc;
+  --ring: #8c9a86;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  color: var(--foreground);
+}
+
+::selection {
+  background-color: var(--primary);
+  color: var(--foreground);
+}
+
+@keyframes sheet-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sheet-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes sheet-slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes sheet-slide-out-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes sheet-slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes sheet-slide-out-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes sheet-slide-in-top {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes sheet-slide-out-top {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+
+@keyframes sheet-slide-in-bottom {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes sheet-slide-out-bottom {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.sheet-overlay[data-state="open"] {
+  animation: sheet-fade-in 300ms ease-out;
+}
+
+.sheet-overlay[data-state="closed"] {
+  animation: sheet-fade-out 300ms ease-in;
+}
+
+.sheet-slide-right[data-state="open"] {
+  animation: sheet-slide-in-right 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet-slide-right[data-state="closed"] {
+  animation: sheet-slide-out-right 300ms ease-in;
+}
+
+.sheet-slide-left[data-state="open"] {
+  animation: sheet-slide-in-left 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet-slide-left[data-state="closed"] {
+  animation: sheet-slide-out-left 300ms ease-in;
+}
+
+.sheet-slide-top[data-state="open"] {
+  animation: sheet-slide-in-top 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet-slide-top[data-state="closed"] {
+  animation: sheet-slide-out-top 300ms ease-in;
+}
+
+.sheet-slide-bottom[data-state="open"] {
+  animation: sheet-slide-in-bottom 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet-slide-bottom[data-state="closed"] {
+  animation: sheet-slide-out-bottom 300ms ease-in;
+}

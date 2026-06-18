@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1781722010799,
+      "tag": "0000_swift_nemesis",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1781811593942,
+      "tag": "0001_confused_blindfold",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1781812796870,
+      "tag": "0002_regular_salo",
+      "breakpoints": true
+    }
+  ]
+}
